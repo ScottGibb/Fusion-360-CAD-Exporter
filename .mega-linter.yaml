@@ -39,16 +39,7 @@ OUTPUT_DETAIL: detailed
 
 #  Linter Configuration
 MARKDOWN_MARKDOWNLINT_CONFIG_FILE: .markdownlint.json
-# Release headings can repeat across versions in these component changelogs.
-MARKDOWN_MARKDOWNLINT_ARGUMENTS:
-  - --ignore
-  - Export3DModelRelease/CHANGELOG.md
-  - --ignore
-  - ExportDrawingPDF/CHANGELOG.md
-MARKDOWN_MARKDOWNLINT_PRE_COMMANDS:
-  - command: >-
-      markdownlint --config .markdownlint-changelog.json
-      Export3DModelRelease/CHANGELOG.md
-      ExportDrawingPDF/CHANGELOG.md
-    cwd: workspace
-    continue_if_failed: false
+# Release Please manages these changelogs.
+MARKDOWN_FILTER_REGEX_EXCLUDE:
+  - '^Export3DModelRelease/CHANGELOG\.md$'
+  - '^ExportDrawingPDF/CHANGELOG\.md$'
